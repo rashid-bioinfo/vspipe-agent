@@ -78,9 +78,9 @@ Implementation: `screening/workflow.py` (the ADK `Workflow` graph above),
 | **Security features** | Code — `screening/schemas.py`, `prep.py`, `docking.py` | Pydantic validation of every external input (SMILES re-validated by RDKit's own parser), fixed-argument subprocess calls (no `shell=True`), per-request temp dirs (no caller-controlled paths), batch-size cap (`MAX_LIGANDS_PER_REQUEST`), subprocess timeouts |
 | **Agent skills (Agents CLI)** | Code — `.agents/skills/virtual-screening/SKILL.md`, project scaffolded with `agents-cli` | A reusable skill documenting how to drive the pipeline |
 | **Deployability** | Video, Code — `Dockerfile`, `deployment/terraform/` | See [Deployment](#deployment) below |
-| **Antigravity** | Video | Development workflow shown in the demo video |
 
-(≥3 required; this project demonstrates all six.)
+(≥3 required; this project demonstrates five of the six. Built with Claude
+Code rather than Antigravity, so that sixth concept isn't claimed.)
 
 ## Setup
 
@@ -108,6 +108,16 @@ cp .env.example .env
 ```
 
 ## Running
+
+Quickest way to see it work end-to-end (screens indinavir, aspirin, and
+ibuprofen against the bundled 1HSG demo receptor, prints a readable summary
+plus the agent's full recommendation, ~40s total):
+
+```bash
+uv run python run_demo.py
+```
+
+For interactive use:
 
 ```bash
 agents-cli playground
